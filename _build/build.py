@@ -68,9 +68,9 @@ WORK = [
     dict(name="ManageX", desc="Runs many Claude Code sessions from one place, with a live 3D view of who is busy.", url=None),
     dict(name="Automatrix", desc="Plain-English workflows on a schedule, with Claude driving the mouse and keyboard.", url=None),
     dict(name="The Manuscript", desc="An 11-step multi-agent pipeline that researches an audience, then writes long-form posts.",
-         url="https://hello0123.netlify.app/", shot=("manuscript", (0, 0, 1440, 900))),
+         url=None, live=True, shot=("manuscript", (0, 0, 1440, 900))),
     dict(name="NoteForge AI", desc="Exam notes from a topic, a YouTube video or a recorded lecture, with PDF export.",
-         url="https://notesforge-ai.netlify.app/"),
+         url=None, live=True),
 ]
 STACK = [
     ("Languages", "TypeScript, Python, JavaScript"),
@@ -280,8 +280,10 @@ def work_tile(w):
         ty = 146
     b.append(T(S, w["name"], S.fit(w["name"], 21, 200), 22, ty, INK))
     p, _ = para(R, w["desc"], 13.5, 22, ty + 30, 200, MUT, 19)
-    b += [p, T(M, "LIVE ↗" if w["url"] else "PRIVATE", 11, 22, 252, ACC if w["url"] else MUT, tracking=1)]
-    state = "live" if w["url"] else "private"
+    live = w["url"] or w.get("live")
+    label = "LIVE ↗" if w["url"] else "LIVE" if live else "PRIVATE"
+    b += [p, T(M, label, 11, 22, 252, ACC if live else MUT, tracking=1)]
+    state = "live" if live else "private"
     return save(f'tile-{w["name"].lower().replace(" ", "")}.svg', tile(245, 278, "".join(b), f'{w["name"]}, {state}. {w["desc"]}'))
 
 

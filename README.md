@@ -13,8 +13,8 @@
 <p>
   <img src="assets/tile-managex.svg" width="24.3%" alt="ManageX. Runs many Claude Code sessions from one place, with a live 3D view of who is busy.">
   <img src="assets/tile-automatrix.svg" width="24.3%" alt="Automatrix. Plain-English workflows on a schedule, with Claude driving the mouse and keyboard.">
-  <a href="https://hello0123.netlify.app/"><img src="assets/tile-themanuscript.svg" width="24.3%" alt="The Manuscript. An 11-step multi-agent pipeline that researches an audience, then writes long-form posts."></a>
-  <a href="https://notesforge-ai.netlify.app/"><img src="assets/tile-noteforgeai.svg" width="24.3%" alt="NoteForge AI. Exam notes from a topic, a YouTube video or a recorded lecture, with PDF export."></a>
+  <img src="assets/tile-themanuscript.svg" width="24.3%" alt="The Manuscript. An 11-step multi-agent pipeline that researches an audience, then writes long-form posts.">
+  <img src="assets/tile-noteforgeai.svg" width="24.3%" alt="NoteForge AI. Exam notes from a topic, a YouTube video or a recorded lecture, with PDF export.">
 </p>
 
 <p>
