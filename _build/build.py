@@ -280,10 +280,12 @@ def work_tile(w):
         ty = 146
     b.append(T(S, w["name"], S.fit(w["name"], 21, 200), 22, ty, INK))
     p, _ = para(R, w["desc"], 13.5, 22, ty + 30, 200, MUT, 19)
-    live = w["url"] or w.get("live")
-    label = "LIVE ↗" if w["url"] else "LIVE" if live else "PRIVATE"
-    b += [p, T(M, label, 11, 22, 252, ACC if live else MUT, tracking=1)]
-    state = "live" if live else "private"
+    if w["url"]:
+        b.append(T(M, "LIVE ↗", 11, 22, 252, ACC, tracking=1))
+    elif not w.get("live"):
+        b.append(T(M, "PRIVATE", 11, 22, 252, MUT, tracking=1))
+    b.append(p)
+    state = "live" if w["url"] or w.get("live") else "private"
     return save(f'tile-{w["name"].lower().replace(" ", "")}.svg', tile(245, 278, "".join(b), f'{w["name"]}, {state}. {w["desc"]}'))
 
 
